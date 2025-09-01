@@ -1,0 +1,985 @@
+<!-- Programs Page Content -->
+<div class="page-header">
+    <h1 class="page-title">
+        <i class="fas fa-th-large"></i>
+        Programs
+    </h1>
+    <p class="page-subtitle">Explore and manage your programs</p>
+</div>
+
+<!-- Search Bar -->
+<!-- <div class="search-section mb-4">
+    <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-input" placeholder="Search programs...">
+        <button class="search-btn">
+            <i class="fas fa-filter"></i>
+        </button>
+    </div>
+</div> -->
+
+<!-- Programs Grid - Default View -->
+<div class="programs-grid" id="programs-grid">
+    <div class="program-card" data-program="emergency-care">
+        <div class="card-content">
+            <h3 class="card-title">Emergency Care Room Services</h3>
+        </div>
+        <div class="card-bottom-bar purple"></div>
+    </div>
+    
+    <div class="program-card" data-program="human-resources">
+        <div class="card-content">
+            <h3 class="card-title">Human Resources</h3>
+        </div>
+        <div class="card-bottom-bar purple"></div>
+    </div>
+    
+    <!--<div class="program-card" data-program="well-being">
+        <div class="card-content">
+            <h3 class="card-title">Well-Being</h3>
+        </div>
+        <div class="card-bottom-bar purple"></div>
+    </div>
+    
+    <div class="program-card" data-program="meet-ups">
+        <div class="card-content">
+            <h3 class="card-title">My Meet-Ups</h3>
+        </div>
+        <div class="card-bottom-bar purple"></div>
+    </div> -->
+    
+    <div class="program-card" data-program="melange">
+        <div class="card-content">
+            <h3 class="card-title">Melange</h3>
+        </div>
+        <div class="card-bottom-bar purple"></div>
+    </div>
+    
+    <div class="program-card" data-program="purple-studio">
+        <div class="card-content">
+            <h3 class="card-title">Purple Studio</h3>
+        </div>
+        <div class="card-bottom-bar purple"></div>
+    </div>
+    
+    <!--<div class="program-card" data-program="leadership">
+        <div class="card-content">
+            <h3 class="card-title">Leadership Programs</h3>
+        </div>
+        <div class="card-bottom-bar purple"></div>
+    </div>
+    
+    <div class="program-card" data-program="past-programs">
+        <div class="card-content">
+            <h3 class="card-title">Past Programs</h3>
+        </div>
+        <div class="card-bottom-bar purple"></div>
+    </div>-->
+</div>
+
+<!-- Generic Inline Sub-card View -->
+<div id="inline-subcard-view" class="program-detail" style="display:none; margin-top:24px; padding: 24px; background-color: #f9fafb; border-radius: 16px;">
+    <div class="detail-header" style="margin-bottom:16px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 id="inline-subcard-title" class="detail-title" style="margin:0;"></h2>
+        <button type="button" class="back-btn" onclick="document.getElementById('inline-subcard-view').style.display='none'">Hide</button>
+    </div>
+    <div id="inline-subcards-grid" class="subcards-grid"></div>
+</div>
+
+<!-- Program Detail View (Hidden by default) -->
+<div class="program-detail" id="program-detail" style="display: none;">
+    <div class="detail-header">
+        <button class="back-btn" id="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Programs
+        </button>
+        <h2 class="detail-title" id="detail-title">Program Name</h2>
+    </div>
+    <!-- Breadcrumb Path -->
+    <div class="detail-breadcrumb" id="detail-breadcrumb" aria-label="breadcrumb" style="margin-top:-12px; margin-bottom:16px; color:#6b7280; font-weight:500;">
+        <!-- e.g., Programs > Melange -->
+    </div>
+    
+    <!-- Program Tabs -->
+    <div class="program-tabs " id="program-tabs">
+        <!-- Tabs will be dynamically loaded based on program -->
+    </div>
+
+    <!-- Melange Subcards Grid (only for Melange) -->
+    <div class="subcards-grid" id="melange-subcards" style="display:none;">
+        <!-- 7 cards will be injected by JS -->
+    </div>
+    
+    <!-- Tab Content -->
+    <div class="tab-content" id="tab-content">
+        <!-- Content will be dynamically loaded based on selected tab -->
+    </div>
+</div>
+
+<!-- Testing Modal -->
+<div class="modal fade" id="testingModal" tabindex="-1" aria-labelledby="testingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="testingModalLabel">Carelon.Engage Accessibility Testing</h5>
+                <p class="modal-subtitle">Testing: <span id="modalTestName"></span></p>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="testing-section">
+                    <h6>Life Cykul</h6>
+                    <div class="status-indicators">
+                        <div class="status-item">
+                            <div class="status-circle pass"></div>
+                            <span>Pass</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-circle fail"></div>
+                            <span>Fail</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-circle not-tested"></div>
+                            <span>Not Tested</span>
+                        </div>
+                    </div>
+                    <textarea class="form-control" placeholder="Add LC comments here..." rows="3"></textarea>
+                </div>
+                
+                <div class="testing-section">
+                    <h6>Carelon Global Solutions</h6>
+                    <div class="status-indicators">
+                        <div class="status-item">
+                            <div class="status-circle pass"></div>
+                            <span>Pass</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-circle fail"></div>
+                            <span>Fail</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-circle not-tested"></div>
+                            <span>Not Tested</span>
+                        </div>
+                    </div>
+                    <textarea class="form-control" placeholder="Add CGS comments here..." rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success">Save Results</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+/* Programs Grid Styling */
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.program-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-content {
+    flex: 1;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    color: #1f2937;
+    line-height: 1.4;
+}
+
+.card-bottom-bar {
+    height: 6px;
+    border-radius: 3px;
+    margin-top: 16px;
+}
+
+.card-bottom-bar.purple {
+    background-color: #6366f1;
+}
+
+.card-bottom-bar.white {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+}
+
+/* Program Detail View */
+.program-detail {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #6366f1;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-btn:hover {
+    background-color: #f3f4f6;
+}
+
+.detail-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.detail-breadcrumb a {
+    color: #6366f1;
+    text-decoration: none;
+    cursor: pointer;
+}
+.detail-breadcrumb a:hover { text-decoration: underline; }
+
+/* Program Tabs */
+.program-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 16px;
+}
+
+.program-tab {
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+.program-tab.active {
+    background-color: #6366f1;
+    color: white;
+}
+
+/* Tab Content */
+.tab-content {
+    min-height: 400px;
+}
+
+/* Melange subcards */
+.subcards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 280px);
+    gap: 24px;
+    justify-content: start;
+    margin-bottom: 20px;
+}
+
+.subcard {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.subcard:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.12); transform: translateY(-2px); }
+.subcard-title { font-weight: 600; color: #1f2937; }
+
+.flow-section {
+    margin-bottom: 32px;
+}
+
+.flow-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+.flow-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.flow-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.step-chip {
+    padding: 0;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 13px;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Progressive Gray Color Scheme */
+.step-chip.step-1 {
+    background-color: #E0E0E0;
+    color: #333333;
+    width: 120px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.step-chip.step-2 {
+    background-color: #C0C0C0;
+    color: #333333;
+    width: 120px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.step-chip.step-3 {
+    background-color: #A0A0A0;
+    color: #FFFFFF;
+    width: 120px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.step-chip.step-4 {
+    background-color: #808080;
+    color: #FFFFFF;
+    width: 120px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.step-chip.step-5 {
+    background-color: #606060;
+    color: #FFFFFF;
+    width: 120px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.step-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.arrow-icon {
+    color: #333333;
+    font-size: 16px;
+    margin: 0 8px;
+}
+
+/* Search Section */
+.search-section {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+}
+
+.search-icon {
+    color: #9ca3af;
+    margin-right: 12px;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 16px;
+    color: #1f2937;
+}
+
+.search-input::placeholder {
+    color: #9ca3af;
+}
+
+.search-btn {
+    background: #6366f1;
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+    background: #4f46e5;
+}
+
+/* Modal Styling */
+.modal-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 20px 24px;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.modal-subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 4px 0 0 0;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.testing-section {
+    margin-bottom: 24px;
+}
+
+.testing-section h6 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 16px;
+}
+
+.status-indicators {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.status-circle.pass {
+    background-color: #10b981;
+}
+
+.status-circle.fail {
+    background-color: #ef4444;
+}
+
+.status-circle.not-tested {
+    background-color: #9ca3af;
+}
+
+.status-item span {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.modal-footer {
+    border-top: 1px solid #e5e7eb;
+    padding: 20px 24px;
+}
+
+.btn-success {
+    background-color: #10b981;
+    border-color: #10b981;
+}
+
+.btn-secondary {
+    background-color: #9ca3af;
+    border-color: #9ca3af;
+}
+.flow-step .step-chip {
+    text-align: center;
+    white-space: normal;
+    line-height: 1.4;
+    min-height: 44px;
+    width: 200px;
+    display: flex
+;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    border-radius: 25px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+/*for removing onclick for leadership and past-programs*/
+    .program-card[data-program="leadership"],
+.program-card[data-program="past-programs"] {
+  /* This property disables all mouse events, including hover and click */
+  pointer-events: none;
+
+  /* Optional: You can also visually indicate that the cards are disabled */
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+    .programs-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+    }
+    
+    .program-detail {
+        padding: 20px;
+    }
+    
+    .detail-title {
+        font-size: 24px;
+    }
+    
+    .flow-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .step-chip {
+        min-width: 100px;
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .flow-step {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .arrow-icon {
+        transform: rotate(90deg);
+        margin: 8px 0;
+    }
+}
+</style>
+
+<script>
+// Programs page functionality
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Programs page initialized');
+    
+    // Program data with tabs and flows
+    const programData = {
+        'emergency-care': {
+            title: 'Emergency Care Room Services',
+            tabs: [
+                {
+                    name: 'Quick Schedule',
+                    flows: [
+                        ['Patient Arrival', 'Assessment', 'Treatment', 'Monitoring', 'Discharge'],
+                     //   ['Emergency Call', 'Response Team', 'On-Site Care', 'Follow-up']
+                    ]
+                },
+             //   {
+                 //   name: 'Care Procedures',
+                  //  flows: [
+                     //   ['Initial Check', 'Diagnosis', 'Treatment Plan', 'Implementation', 'Recovery']
+                  //  ]
+               // }
+            ]
+        },
+        'human-resources': {
+            title: 'Human Resources',
+            tabs: [
+                {
+                    name: 'mySkills',
+                    flows: [
+                        ['Testimonials', 'Posts', 'Like', 'Share', 'Comment'],
+                        ['Skill Assessment', 'Training', 'Certification', 'Recognition']
+                    ]
+                },
+                {
+                    name: 'Learning Academy',
+                    flows: [
+                        ['Course Selection', 'Enrollment', 'Learning', 'Assessment', 'Completion'],
+                        ['Module Access', 'Progress Tracking', 'Feedback', 'Certification']
+                    ]
+                },
+                {
+                    name: 'Project Gurukul',
+                    flows: [
+                        ['Project Assignment', 'Team Formation', 'Execution', 'Review', 'Delivery'],
+                        ['Mentorship', 'Skill Development', 'Project Management', 'Success Metrics']
+                    ]
+                }
+            ]
+        },
+        'well-being': {
+            title: 'Well-Being',
+            tabs: [
+                {
+                    name: 'Mental Health',
+                    flows: [
+                        ['Assessment', 'Counseling', 'Treatment', 'Progress', 'Recovery'],
+                        ['Support Groups', 'Activities', 'Monitoring', 'Improvement']
+                    ]
+                },
+                {
+                    name: 'Physical Health',
+                    flows: [
+                        ['Health Check', 'Fitness Plan', 'Exercise', 'Nutrition', 'Wellness']
+                    ]
+                }
+            ]
+        },
+        'meet-ups': {
+            title: 'My Meet-Ups',
+            tabs: [
+                {
+                    name: 'Scheduled',
+                    flows: [
+                        ['Event Creation', 'Invitation', 'RSVP', 'Preparation', 'Execution'],
+                        ['Calendar Sync', 'Reminders', 'Attendance', 'Follow-up']
+                    ]
+                },
+                {
+                    name: 'Past Events',
+                    flows: [
+                        ['Event History', 'Feedback', 'Photos', 'Memories', 'Future Planning']
+                    ]
+                }
+            ]
+        },
+        'melange': {
+            title: 'Melange',
+            tabs: [
+                {
+                    name: 'Creative Projects',
+                    flows: [
+                        ['Idea Generation', 'Planning', 'Creation', 'Review', 'Showcase'],
+                        ['Collaboration', 'Feedback', 'Iteration', 'Finalization']
+                    ]
+                },
+                {
+                    name: 'Innovation Hub',
+                    flows: [
+                        ['Innovation Challenge', 'Team Formation', 'Development', 'Testing', 'Launch']
+                    ]
+                }
+            ]
+        },
+        'purple-studio': {
+            title: 'Purple Studio',
+            tabs: [
+                {
+                    name: 'Design Projects',
+                    flows: [
+                        ['Client Brief', 'Research', 'Design', 'Review', 'Delivery'],
+                        ['Concept Development', 'Prototyping', 'Testing', 'Final Design']
+                    ]
+                },
+                {
+                    name: 'Creative Workshops',
+                    flows: [
+                        ['Workshop Planning', 'Registration', 'Execution', 'Feedback', 'Follow-up']
+                    ]
+                }
+            ]
+        },
+        'leadership': {
+            title: 'Leadership Programs',
+            tabs: [
+                {
+                    name: 'Leadership Development',
+                    flows: [
+                        ['Assessment', 'Training', 'Mentoring', 'Practice', 'Evaluation'],
+                        ['Skill Building', 'Leadership Challenges', 'Feedback', 'Growth']
+                    ]
+                },
+                {
+                    name: 'Executive Coaching',
+                    flows: [
+                        ['Coaching Session', 'Goal Setting', 'Action Planning', 'Progress Review', 'Achievement']
+                    ]
+                }
+            ]
+        },
+        'past-programs': {
+            title: 'Past Programs',
+            tabs: [
+                {
+                    name: 'Program History',
+                    flows: [
+                        ['Program Review', 'Outcomes', 'Lessons Learned', 'Documentation', 'Archive'],
+                        ['Success Metrics', 'Participant Feedback', 'Impact Assessment', 'Future Planning']
+                    ]
+                },
+                {
+                    name: 'Achievements',
+                    flows: [
+                        ['Milestone Tracking', 'Recognition', 'Celebration', 'Documentation', 'Inspiration']
+                    ]
+                }
+            ]
+        }
+    };
+
+    // Initialize program cards
+    initializeProgramCards();
+    
+    // Initialize search functionality
+    initializeSearch();
+    
+    // Initialize modal functionality
+    initializeModal();
+
+    function initializeProgramCards() {
+        const programCards = document.querySelectorAll('.program-card');
+        console.log('Found program cards:', programCards.length);
+        
+        programCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const programId = this.dataset.program;
+                showProgramDetail(programId);
+            });
+        });
+    }
+
+    function showProgramDetail(programId) {
+        const program = programData[programId];
+        if (!program) return;
+
+        // Hide programs grid and show detail view
+        document.getElementById('programs-grid').style.display = 'none';
+        document.getElementById('program-detail').style.display = 'block';
+        
+        // Update detail title
+        document.getElementById('detail-title').textContent = program.title;
+        
+        // Load program tabs
+        loadProgramTabs(program.tabs);
+        
+        // Show first tab by default
+        if (program.tabs.length > 0) {
+            showTabContent(program.tabs[0]);
+        }
+    }
+
+    function loadProgramTabs(tabs) {
+        const tabsContainer = document.getElementById('program-tabs');
+        tabsContainer.innerHTML = '';
+        
+        tabs.forEach((tab, index) => {
+            const tabElement = document.createElement('div');
+            tabElement.className = `program-tab ${index === 0 ? 'active' : ''}`;
+            tabElement.textContent = tab.name;
+            tabElement.addEventListener('click', () => showTabContent(tab));
+            tabsContainer.appendChild(tabElement);
+        });
+    }
+
+    function showTabContent(tab) {
+        // Update active tab
+        document.querySelectorAll('.program-tab').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        // Load tab content
+        const contentContainer = document.getElementById('tab-content');
+        contentContainer.innerHTML = '';
+        
+        tab.flows.forEach((flow, flowIndex) => {
+            const flowSection = document.createElement('div');
+            flowSection.className = 'flow-section';
+            
+            const flowTitle = document.createElement('h3');
+            flowTitle.className = 'flow-title';
+            flowTitle.textContent = `Flow ${flowIndex + 1}`;
+            
+            const flowGrid = document.createElement('div');
+            flowGrid.className = 'flow-grid';
+            
+            flow.forEach((step, stepIndex) => {
+                const flowStep = document.createElement('div');
+                flowStep.className = 'flow-step';
+                
+                const stepChip = document.createElement('span');
+                stepChip.className = `step-chip step-${stepIndex + 1}`;
+                stepChip.textContent = step;
+                stepChip.addEventListener('click', () => openModal(step));
+                
+                flowStep.appendChild(stepChip);
+                
+                if (stepIndex < flow.length - 1) {
+                    const arrow = document.createElement('i');
+                    arrow.className = 'fas fa-long-arrow-alt-right arrow-icon';
+                    flowStep.appendChild(arrow);
+                }
+                
+                flowGrid.appendChild(flowStep);
+            });
+            
+            flowSection.appendChild(flowTitle);
+            flowSection.appendChild(flowGrid);
+            contentContainer.appendChild(flowSection);
+        });
+    }
+
+    function initializeSearch() {
+        const searchInput = document.querySelector('.search-input');
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                filterPrograms(searchTerm);
+            });
+        }
+    }
+
+    function filterPrograms(searchTerm) {
+        const programCards = document.querySelectorAll('.program-card');
+        
+        programCards.forEach(card => {
+            const title = card.querySelector('.card-title').textContent.toLowerCase();
+            if (title.includes(searchTerm)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function initializeModal() {
+        // Back button functionality
+        const backBtn = document.getElementById('back-btn');
+        if (backBtn) {
+            backBtn.addEventListener('click', function() {
+                document.getElementById('program-detail').style.display = 'none';
+                document.getElementById('programs-grid').style.display = 'grid';
+            });
+        }
+    }
+
+    function openModal(testName) {
+        // Update modal title
+        const modalTestName = document.getElementById('modalTestName');
+        if (modalTestName) {
+            modalTestName.textContent = testName;
+        }
+        
+        // Show the modal using Bootstrap
+        const modalElement = document.getElementById('testingModal');
+        if (modalElement && typeof bootstrap !== 'undefined') {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+        } else {
+            console.error('Modal element not found or Bootstrap not loaded');
+        }
+    }
+});
+
+// Wait for the entire page content to be loaded before running the script
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Select the two program cards using their data-program attribute
+    const leadershipCard = document.querySelector('.program-card[data-program="leadership"]');
+    const pastProgramsCard = document.querySelector('.program-card[data-program="past-programs"]');
+
+    // Function to stop the click event
+    const stopClickEvent = function(event) {
+        event.preventDefault(); // Prevents the default action of the event
+        event.stopImmediatePropagation(); // Stops the event from bubbling up to parent elements
+                                         // and prevents other listeners on the same element from running.
+    };
+
+    // Attach the event listener to the leadership card, if it exists
+    if (leadershipCard) {
+        leadershipCard.addEventListener('click', stopClickEvent);
+    }
+
+    // Attach the event listener to the past programs card, if it exists
+    if (pastProgramsCard) {
+        pastProgramsCard.addEventListener('click', stopClickEvent);
+    }
+});
+</script>

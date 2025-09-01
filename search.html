@@ -1,0 +1,118 @@
+<!-- Search Page Content -->
+<div class="page-header">
+    <h1 class="page-title">Search</h1>
+</div>
+
+<div class="flow-section">
+    <div class="category-chips">
+        <div class="category-chip active" data-category="following">People</div>
+    </div>
+</div>
+
+<div class="flow-section" id="following-flows">
+    <div id="join-section" class="toggle-section">
+        <div class="flow-grid">
+            <div class="flow-step"><span class="step-chip step-1" data-cs="4010101">Search Field</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-2" data-cs="4010102">People list</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-3" data-cs="4010103">follow/Requested</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-4" data-cs="4010104">View Profile</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-5" data-cs="4010105">Report/Block</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-1" data-cs="4010106">Following/Followers</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-2" data-cs="4010107">Follow</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-3" data-cs="4010108">Following list</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-4" data-cs="4010109">Followers list</span></div>
+        </div>
+    </div>
+</div>
+
+<style>
+.page-header {
+    margin-bottom: 20px;
+}
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+.category-chips {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+.category-chip {
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+.category-chip.active {
+    background-color: #6366f1;
+    color: white;
+}
+.flow-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px 12px;
+    margin-top: 20px;
+}
+.flow-step {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.step-chip {
+    text-align: center;
+    white-space: normal;
+    line-height: 1.4;
+    min-height: 64px;
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    border-radius: 32px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+.step-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.arrow-icon {
+    font-size: 1.2rem;
+    color: #6b7280;
+    margin: 0 10px;
+}
+.step-chip.step-1 { background-color: #E0E0E0 !important; color: #333333 !important; }
+.step-chip.step-2 { background-color: #C0C0C0 !important; color: #333333 !important; }
+.step-chip.step-3 { background-color: #A0A0A0 !important; color: #FFFFFF !important; }
+.step-chip.step-4 { background-color: #808080 !important; color: #FFFFFF !important; }
+.step-chip.step-5 { background-color: #606060 !important; color: #FFFFFF !important; }
+.flow-section {
+    margin-bottom: 40px;
+}
+
+/* Modal UI Styling */
+#testingModal .modal-header { border-bottom: none; padding-bottom: 0; }
+#testingModal .modal-xl { max-width: 1140px; }
+.breadcrumb { background-color: transparent; padding: 0; font-size: 0.9rem; }
+.breadcrumb-item a { color: #6366f1; text-decoration: none; }
+.breadcrumb-item.active { color: #374151; font-weight: 500; }
+.breadcrumb-item + .breadcrumb-item::before { content: ">"; color: #9ca3af; }
+#testingModal .table thead th { background-color: #4B5563; color: white; font-weight: 600; border: none; text-align: left; }
+#testingModal .table td, #testingModal .table th { border-top: 1px solid #dee2e6; vertical-align: middle; }
+#testingModal .table > :not(:first-child) { border-top: none; }
+#testingModal .modal-xl { max-width: 90%; }
+
+@media (max-width: 1400px) { .flow-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 1200px) { .flow-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .flow-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 576px) { .flow-grid { grid-template-columns: 1fr; } .flow-step { justify-content: center; } .arrow-icon { display: none; } }
+</style>

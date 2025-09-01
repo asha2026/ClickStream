@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Record Program Flow</title>
+    
+    <!-- CSS Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Updated Font Awesome for better icons and performance -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+      /* Flow Section Styles */
+      .flow-section { margin-bottom: 40px; }
+      .title-chip {
+        padding: 10px 30px;
+        border-radius: 25px;
+        font-weight: 500;
+        cursor: default;
+        background-color: #6366f1;
+        color: white;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 24px 12px;
+        margin-top: 20px;
+      }
+      .flow-step { display: flex; align-items: center; justify-content: flex-start; }
+      .step-chip { text-align: center; white-space: normal; line-height: 1.4; min-height: 64px; width: 200px; display: flex; align-items: center; justify-content: center; padding: 12px 16px; border-radius: 32px; font-weight: 500; font-size: 14px; transition: all 0.3s ease; cursor: pointer; border: 1px solid transparent; }
+      .step-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+      .arrow-icon { font-size: 1.2rem; color: #6b7280; margin: 0 10px; }
+
+      /* Progressive Grey palette */
+      .step-chip.step-1 { background-color: #E0E0E0 !important; color: #333333 !important; }
+      .step-chip.step-2 { background-color: #C0C0C0 !important; color: #333333 !important; }
+      .step-chip.step-3 { background-color: #A0A0A0 !important; color: #FFFFFF !important; }
+      .step-chip.step-4 { background-color: #808080 !important; color: #FFFFFF !important; }
+      .step-chip.step-5 { background-color: #606060 !important; color: #FFFFFF !important; }
+      .step-chip.step-6 { background-color: #E0E0E0 !important; color: #333333 !important; }
+      .step-chip.step-7 { background-color: #C0C0C0 !important; color: #333333 !important; }
+      .step-chip.step-8 { background-color: #A0A0A0 !important; color: #FFFFFF !important; }
+      .step-chip.step-9 { background-color: #808080 !important; color: #FFFFFF !important; }
+      .step-chip.step-10 { background-color: #606060 !important; color: #FFFFFF !important; }
+
+      /* Modal UI Styling */
+      #testingModal .modal-header { border-bottom: none; padding-bottom: 0; }
+      #testingModal .modal-xl { max-width: 1140px; } /* Increased width for table */
+      #testingModal .modal-breadcrumb { margin-bottom: 24px; }
+      .breadcrumb { background-color: transparent; padding: 0; font-size: 0.9rem; }
+      .breadcrumb-item a { color: #6366f1; text-decoration: none; }
+      .breadcrumb-item.active { color: #374151; font-weight: 500; }
+      .breadcrumb-item + .breadcrumb-item::before { content: ">"; color: #9ca3af; }
+      #testingModal .table thead th { background-color: #4B5563; color: white; font-weight: 600; border: none; text-align: left; }
+      #testingModal .table td, #testingModal .table th { border-top: 1px solid #dee2e6; vertical-align: middle; }
+      #testingModal .table > :not(:first-child) { border-top: none; }
+      #testingModal .modal-xl {
+        max-width: 90%; /* You can adjust this percentage or use pixels e.g., 1300px */
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 1400px) { .flow-grid { grid-template-columns: repeat(4, 1fr); } }
+      @media (max-width: 1200px) { .flow-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 768px) { .flow-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 576px) { .flow-grid { grid-template-columns: 1fr; } .flow-step { justify-content: center; } .arrow-icon { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="page-header">
+      <h1 class="page-title">Record</h1>
+    </div>
+
+    <!-- Section for Post -->
+    <div class="flow-section">
+      <div class="title-chip">Post</div>
+      <div class="flow-grid">
+        <div class="flow-step"><span class="step-chip step-1" data-cs="3010101">Upload Photos</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-2" data-cs="3010102">Upload Video</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-3" data-cs="3010103">Post</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-4" data-cs="3010104">Home</span></div>
+      </div>
+    </div>
+
+    <!-- Section for Walk -->
+    <div class="flow-section">
+      <div class="title-chip">Walk</div>
+      <div class="flow-grid">
+        <div class="flow-step"><span class="step-chip step-1" data-cs="3020101">Record Activity</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-2" data-cs="3020102">Start</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-3" data-cs="3020103">Go</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-4" data-cs="3020104">Stop</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-5" data-cs="3020105">Resume/Finish</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-6" data-cs="3020106">Post</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+        <div class="flow-step"><span class="step-chip step-7" data-cs="">Home</span></div>
+      </div>
+    </div>
+
+    <!-- Section for Run -->
+    <div class="flow-section">
+        <div class="title-chip">Run</div>
+        <div class="flow-grid">
+            <div class="flow-step"><span class="step-chip step-1" data-cs="3030101">Record Activity</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-2" data-cs="3030102">Start</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-3" data-cs="3030103">Go</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-4" data-cs="3030104">Stop</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-5" data-cs="3030105">Resume/Finish</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-6" data-cs="3030106">Post</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-7" data-cs="3030107">Home</span></div>
+        </div>
+    </div>
+
+    <!-- Section for Cycle -->
+    <div class="flow-section">
+        <div class="title-chip">Cycle</div>
+        <div class="flow-grid">
+            <div class="flow-step"><span class="step-chip step-1" data-cs="3040101">Record Activity</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-2" data-cs="3040102">Start</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-3" data-cs="3040103">Go</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-4" data-cs="3040104">Stop</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-5" data-cs="3040105">Resume/Finish</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-6" data-cs="3040106">Post</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-7" data-cs="3040107">Home</span></div>
+        </div>
+    </div>
+
+    <!-- Section for Step -->
+    <div class="flow-section">
+        <div class="title-chip">Step</div>
+        <div class="flow-grid">
+            <div class="flow-step"><span class="step-chip step-1" data-cs="3050101">Step Counter</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-2" data-cs="3050102">Start</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-3" data-cs="3050103">Proceed/Skip</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-4" data-cs="3050104">Form</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-5" data-cs="3050105">Stop</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-6" data-cs="3050106">Resume/Finish</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-7" data-cs="3050107">Post</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-8" data-cs="3050108">Home</span></div>
+        </div>
+    </div>
+
+    <!-- Section for Surya Namaskar -->
+    <div class="flow-section">
+        <div class="title-chip">Surya Namaskar</div>
+        <div class="flow-grid">
+            <div class="flow-step"><span class="step-chip step-1" data-cs="3060101">Select Place</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-2" data-cs="3060102">Select Theme</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-3" data-cs="3060103">Start</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-4" data-cs="3060104">Stop</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-5" data-cs="3060105">Resume/Finish</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-6" data-cs="3060106">Post</span><i class="fas fa-arrow-right-long arrow-icon"></i></div>
+            <div class="flow-step"><span class="step-chip step-7" data-cs="3060107">Home</span></div>
+        </div>
+    </div>
+
+
+    <!-- Testing Modal (same as Home/Index) -->
+    <div class="modal fade" id="testingModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <nav aria-label="breadcrumb" class="w-100">
+              <ol class="breadcrumb" id="breadcrumb-container"></ol>
+            </nav>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="testingForm" onsubmit="return false;">
+              <input type="hidden" id="csValue" name="csValue" value="">
+
+              <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                  <div class="row g-3 mb-4">
+                    <div class="col-lg-6">
+                      <div class="d-flex align-items-center">
+                        <label class="form-label fw-bold mb-0 me-2">User:</label>
+                        <span id="testedByName"></span>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="d-flex align-items-center">
+                        <label class="form-label fw-bold mb-0 me-2">Date & Time:</label>
+                        <span id="currentDateTime"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row g-3 align-items-end">
+                    <div class="col-xl-2 col-lg-6">
+                      <select class="form-select" id="testedDevice" required>
+                        <option value="" selected disabled>UI</option>
+                        <option value="iOS">iOS</option>
+                        <option value="Android">Android</option>
+                        <option value="Web">Web</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-2 col-lg-6">
+                      <select class="form-select" id="testResult" required>
+                        <option value="" selected disabled>Result</option>
+                        <option value="Pass">Pass</option>
+                        <option value="Fail">Fail</option>
+                        <option value="To be tested">To be tested</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-2 col-lg-6">
+                      <select class="form-select" id="modalRound" required>
+                        <option value="" selected disabled>Select Round</option>
+                      </select>
+                    </div>
+                    <div class="col-xl-4 col-lg-9">
+                      <input type="text" class="form-control" id="commentsText" placeholder="Comments">
+                    </div>
+                    <div class="col-xl-2 col-lg-3">
+                      <button type="button" id="submitBtn" class="btn w-100" style="background-color: #8b5cf6; color: white;">Add New Record</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h5 class="mb-3">Testing History</h5>
+              <div class="table-responsive">
+                <table class="table" style="table-layout: fixed;">
+                  <thead>
+                    <tr>
+                      <th style="width: 10%;">UI</th>
+                      <th style="width: 20%;">Date & Time</th>
+                      <th style="width: 15%;">Tested by</th>
+                      <th style="width: 10%;">Result</th>
+                      <th style="width: 10%;">Round</th>
+                      <th style="width: 45%;">Comments</th>
+                    </tr>
+                  </thead>
+                  <tbody id="testingHistoryBody"></tbody>
+                </table>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

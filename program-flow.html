@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Program Flow</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Styles from programs.html for consistency */
+      .program-detail {
+        padding: 24px;
+        background-color: #ffffff;
+      }
+      .detail-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 8px;
+      }
+      .back-btn {
+        background: none;
+        border: 1px solid #d1d5db;
+        color: #4b5563;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .back-btn:hover {
+        background-color: #f3f4f6;
+      }
+      .flow-step {
+        display: flex;
+        align-items: center;
+        /* justify-content: center; */
+        height: 100%;
+        width: 100%;
+      }
+      .flow-step .step-chip {
+        text-align: center;
+        white-space: normal;
+        line-height: 1.4;
+        min-height: 44px;
+        width: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 16px;
+        border-radius: 25px;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+      .detail-title {
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .detail-breadcrumb {
+        margin-bottom: 24px;
+        color: #6b7280;
+        font-weight: 500;
+        font-size: 20px;
+      }
+      .detail-breadcrumb a {
+        color: #4f46e5;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      /* Sidebar-themed colors for chips (buttons) and tabs */
+      .step-chip {
+        background-color: #4f46e5; /* sidebar accent */
+        color: #fff;
+        border-color: transparent;
+      }
+      .step-chip:hover {
+        background-color: #4338ca; /* active/darker */
+        color: #fff;
+      }
+      .nav-pills .nav-link {
+        /* background-color: #4f46e5; */
+        border: 1px solid #4f46e5;
+        color: #4f46e5;
+        margin-right: 8px;
+      }
+      .nav-pills .nav-link.active,
+      .nav-pills .show > .nav-link {
+        background-color: #4338ca;
+        color: #fff;
+      }
+      /* Fixed gray gradient for first five chips in every row */
+      .step-chip.step-1 { background-color: #E0E0E0 !important; color: #333333 !important; }
+      .step-chip.step-2 { background-color: #C0C0C0 !important; color: #333333 !important; }
+      .step-chip.step-3 { background-color: #A0A0A0 !important; color: #FFFFFF !important; }
+      .step-chip.step-4 { background-color: #808080 !important; color: #FFFFFF !important; }
+      .step-chip.step-5 { background-color: #606060 !important; color: #FFFFFF !important; }
+      .flow-section {
+        margin-bottom: 40px;
+      }
+      .flow-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      /* Use same grid and chip styling as Home page */
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .flow-step {
+        display: flex;
+        align-items: center;
+        /* justify-content: center; */
+        gap: 13px;
+      }
+      .step-chip {
+          text-align: center;
+          white-space: normal;
+          line-height: 3.4;
+          min-height: 44px;
+          width: 200px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12px 16px;
+          border-radius: 35px;
+          font-weight: 500;
+          font-size: 14px;
+          transition: all 0.3s ease;
+      }
+      .arrow-icon {
+        font-size: 1.2rem;
+      }
+      /* Match Home page step chip color scheme */
+      .step-chip.step-1 { background-color: #E0E0E0 !important; color: #333333 !important; }
+      .step-chip.step-2 { background-color: #C0C0C0 !important; color: #333333 !important; }
+      .step-chip.step-3 { background-color: #A0A0A0 !important; color: #FFFFFF !important; }
+      .step-chip.step-4 { background-color: #808080 !important; color: #FFFFFF !important; }
+      .step-chip.step-5 { background-color: #606060 !important; color: #FFFFFF !important; }
+      .step-chip.step-6 { background-color: #E0E0E0 !important; color: #333333 !important; }
+      .step-chip.step-7 { background-color: #C0C0C0 !important; color: #333333 !important; }
+      .step-chip.step-8 { background-color: #A0A0A0 !important; color: #FFFFFF !important; }
+      .step-chip.step-9 { background-color: #808080 !important; color: #FFFFFF !important; }
+      .step-chip.step-10 { background-color: #606060 !important; color: #FFFFFF !important; }
+
+      /* Enhanced Flow Grid Layout to match Home */
+      .flow-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      /* Modal UI Styling */
+      #testingModal .modal-header { border-bottom: none; padding-bottom: 0; }
+      #testingModal .modal-xl { max-width: 1140px; } /* Increased width for table */
+      #testingModal .modal-breadcrumb { margin-bottom: 24px; }
+      .breadcrumb { background-color: transparent; padding: 0; font-size: 0.9rem; }
+      .breadcrumb-item a { color: #6366f1; text-decoration: none; }
+      .breadcrumb-item.active { color: #374151; font-weight: 500; }
+      .breadcrumb-item + .breadcrumb-item::before { content: ">"; color: #9ca3af; }
+      #testingModal .table thead th { background-color: #4B5563; color: white; font-weight: 600; border: none; text-align: left; }
+      #testingModal .table td, #testingModal .table th { border-top: 1px solid #dee2e6; vertical-align: middle; }
+      #testingModal .table > :not(:first-child) { border-top: none; }
+      #testingModal .modal-xl {
+        max-width: 90%; /* You can adjust this percentage or use pixels e.g., 1300px */
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar (static links for standalone page) -->
+      <aside class="sidebar d-none d-lg-block">
+        <div class="sidebar-content">
+          <div class="logo-section">
+            <div class="logo">
+              <span>Clickstream Analyzer</span>
+            </div>
+          </div>
+          <nav class="sidebar-nav">
+            <ul class="nav-list">
+              <li class="nav-item">
+                <a href="index.html?page=dashboard" class="nav-link">
+                  <i class="fas fa-chart-bar"></i>
+                  <span>Dashboard</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="index.html?page=home" class="nav-link">
+                  <i class="fas fa-home"></i>
+                  <span>Home</span>
+                </a>
+              </li>
+              <li class="nav-item active">
+                <a href="index.html?page=programs" class="nav-link">
+                  <i class="fas fa-list"></i>
+                  <span>Programs</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="index.html?page=record" class="nav-link">
+                  <i class="fas fa-record-vinyl"></i>
+                  <span>Record</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="index.html?page=search" class="nav-link">
+                  <i class="fas fa-search"></i>
+                  <span>Search</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="index.html?page=menu" class="nav-link">
+                  <i class="fas fa-bars"></i>
+                  <span>Menu</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <div class="content-wrapper">
+          <div class="container p-4">
+            <nav
+            id="breadcrumb-nav"
+            class="detail-breadcrumb fw-bold"
+            aria-label="breadcrumb"
+          ></nav>
+            <div id="flow-detail-content" class="program-detail">
+             
+              <div class="detail-header">
+                <!-- <a href="index.html?page=programs" class="back-btn"
+                  ><i class="fas fa-arrow-left"></i> Back to Programs</a
+                > -->
+                <h1 id="program-title" class="detail-title"></h1>
+              </div>
+             
+              <div id="flow-container"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+<!-- Testing Modal -->
+<div class="modal fade" id="testingModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+          <div class="modal-header">
+              <nav aria-label="breadcrumb" class="w-100">
+                  <ol class="breadcrumb" id="breadcrumb-container"></ol>
+              </nav>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <form id="testingForm" onsubmit="return false;">
+                  <input type="hidden" id="csValue" name="csValue" value="">
+
+                  <!-- Input Card -->
+                  <div class="card shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <!-- MODIFIED ROW FOR INLINE DISPLAY -->
+                        <div class="row g-3 mb-4">
+                          <div class="col-lg-6">
+                              <div class="d-flex align-items-center">
+                                  <label class="form-label fw-bold mb-0 me-2">User:</label>
+                                  <span id="testedByName"></span>
+                              </div>
+                          </div>
+                          <div class="col-lg-6">
+                              <div class="d-flex align-items-center">
+                                  <label class="form-label fw-bold mb-0 me-2">Date & Time:</label>
+                                  <span id="currentDateTime"></span>
+                              </div>
+                          </div>
+                      </div>
+                      <!-- END OF MODIFIED ROW -->
+                        <div class="row g-3 align-items-end">
+                            <div class="col-xl-2 col-lg-6">
+                                <select class="form-select" id="testedDevice" required>
+                                    <option value="" selected disabled>UI</option>
+                                    <option value="iOS">iOS</option>
+                                    <option value="Android">Android</option>
+                                    <option value="Web">Web</option>
+                                </select>
+                            </div>
+                            <div class="col-xl-2 col-lg-6">
+                                <select class="form-select" id="testResult" required>
+                                    <option value="" selected disabled>Result</option>
+                                    <option value="Pass">Pass</option>
+                                    <option value="Fail">Fail</option>
+                                    <option value="To be tested">To be tested</option>
+                                </select>
+                            </div>
+                            <div class="col-xl-2 col-lg-6">
+                                        <select class="form-select" id="modalRound" required>
+                                          <option value="" selected disabled>Select Round</option>
+                                      </select>
+                                    </div>
+                            <div class="col-xl-4 col-lg-9">
+                                <input type="text" class="form-control" id="commentsText" placeholder="Comments">
+                            </div>
+                            <div class="col-xl-2 col-lg-3">
+                                <button type="button" id="submitBtn" class="btn w-100" style="background-color: #8b5cf6; color: white;">Add New Record</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                  <!-- Testing History Table -->
+                  <h5 class="mb-3">Testing History</h5>
+                  <div class="table-responsive">
+                      <!-- Using a "table-layout: fixed" can help enforce column widths more strictly -->
+                      <table class="table" style="table-layout: fixed;">
+                          <thead>
+                              <tr>
+                                  <!-- 
+                                    Using direct inline styles for robust width control.
+                                    This is much more reliable than utility classes for tables.
+                                  -->
+                                  <th style="width: 10%;">UI</th>
+                                  <th style="width: 20%;">Date & Time</th>
+                                  <th style="width: 15%;">Tested by</th>
+                                  <th style="width: 10%;">Result</th>
+                                  <th style="width: 10%;">Round</th>
+                                  <!-- This "Comments" column will now correctly fill the remaining 45% -->
+                                  <th style="width: 45%;">Comments</th>
+                              </tr>
+                          </thead>
+                          <tbody id="testingHistoryBody">
+                              <!-- Populated by api.js -->
+                          </tbody>
+                      </table>
+                  </div>
+              </form>
+          </div>
+      </div>
+  </div>
+</div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="program-flow.js"></script>
+    <script src="app.js"></script>
+
+  </body>
+</html>

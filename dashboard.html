@@ -1,0 +1,224 @@
+
+    <style>
+        /* Dashboard Specific Styles */
+        body { background-color: #f8f9fa; }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        
+        .platform-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .platform-icon.ios { background: linear-gradient(135deg, #007AFF, #5856D6); }
+        .platform-icon.android { background: linear-gradient(135deg, #3DDC84, #689F38); }
+        .platform-title { font-size: 1.5rem; font-weight: 600; color: #1f2937; margin: 0; }
+        
+        .stat-row-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            margin: 0 -0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            text-decoration: none;
+            color: inherit;
+        }
+        .stat-row-link:hover { background-color: #f8f9fa; }
+        
+        .stat-label { color: #6b7280; font-weight: 500; }
+        .stat-value { font-weight: 600; font-size: 1.1rem; color: #1f2937; }
+        
+        .stat-passed { color: #10b981; }
+        .stat-failed { color: #ef4444; }
+        .stat-pending { color: #f59e0b; }
+        .stat-percent { color: #6366f1; font-size: 1.25rem; }
+        
+        .progress-bar { width: 100%; height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin-top: 1rem; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #6366f1); border-radius: 4px; transition: width 0.3s ease; }
+        
+        .modal-xl { max-width: 90%; }
+        .table > :not(caption) > * > * {
+            padding: 0.9rem 0.9rem; /* Increase padding in table cells for more space */
+        }
+        .table-hover > tbody > tr:hover > * {
+            background-color: #f8f9fa;
+        }
+
+        /* --- MODERN SEGMENTED CONTROL STYLES --- */
+        #modal-filter-container {
+            display: flex;
+            justify-content: center; /* Center the control in the modal */
+        }
+        .segmented-control {
+            display: flex;
+            padding: 5px;
+            background-color: #e9ecef; /* Light grey container */
+            border-radius: 0.75rem;
+            list-style-type: none;
+            width: fit-content;
+        }
+        .segmented-control a {
+            padding: 0.5rem 1.5rem;
+            text-decoration: none;
+            color: #495057; /* Default text color */
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: block;
+        }
+        .segmented-control a.active {
+            background-color: #ffffff; /* Active state has a white background */
+            color: #0d6efd; /* Active text color */
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .segmented-control a.active#filterPass { color: #198754; }
+        .segmented-control a.active#filterFail { color: #dc3545; }
+
+    </style>
+</head>
+<body>
+    <div class="container-fluid py-4">
+        <!-- Dashboard Page Content -->
+        <div class="row align-items-center mb-4">
+            <!-- Left: Page Header -->
+            <div class="col-md-6">
+                <h1 class="page-title"><i class="fas fa-chart-bar"></i> Dashboard</h1>
+                <p class="page-subtitle text-muted">Testing Overview & Statistics</p>
+            </div>
+
+            <!-- Right: Controls -->
+            <div class="col-md-6 d-flex gap-2 justify-content-md-end align-items-center">
+                <div style="min-width: 160px;">
+                    <select class="form-select" id="MenuFilter">
+                        <option value="" selected>Select Menu</option>
+                        <option value="1">Home </option>
+                        <option value="2">Programs</option>
+                        <option value="3">Record</option>
+                        <option value="4">Search</option>
+                        <option value="5">Menu</option>
+                    </select>
+                </div>
+                <div style="min-width: 140px;">
+                    <select class="form-select" id="Round">
+                        <option value="" selected disabled>Round</option>
+                    </select>
+                </div>
+                <button class="btn btn-outline-primary" id="downloadCsvBtn">
+                    <i class="fas fa-download me-1"></i> Download CSV
+                </button>
+            </div>
+        </div>
+
+        
+        <!-- Dashboard Cards -->
+        <div class="dashboard-grid" id="dashboard-grid">
+            <!-- Cards will be loaded dynamically -->
+        </div>
+
+
+    </div>
+
+    <!-- Details Modal -->
+    <div class="modal fade" id="dashboardDetailsModal" tabindex="-1" aria-labelledby="dashboardDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title" id="dashboardDetailsModalLabel">Test Results Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Modal Round Selector -->
+                    <div class="row g-3 align-items-center mb-3">
+                        <div class="col-auto">
+                            <label for="modalRound" class="col-form-label">Round</label>
+                        </div>
+                        <div class="col-auto">
+                            <select class="form-select" id="modalRound" style="min-width: 140px;">
+                                <option value="" selected disabled>Loading...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Modern Filter Tabs Container - Conditionally shown -->
+                    <div class="mb-4" id="modal-filter-container" style="display: none;">
+                    <ul class="segmented-control">
+                        <li>
+                            <a href="#" id="filterPass">
+                                <i class="fas fa-check-circle me-2"></i>Pass
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" id="filterFail">
+                                <i class="fas fa-times-circle me-2"></i>Fail
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" id="filterYetToTest">
+                                <i class="fas fa-hourglass-half me-2"></i>Yet to Test
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                    
+                    <!-- Results Table -->
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Menu ID</th>
+                                    <th>Click Stream ID</th>
+                                    <th>Node ID</th>
+                                    <th>Status</th>
+                                    <th>Comments</th>
+                                    <th>Created Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-outline-primary me-auto" id="downloadModalCsvBtn">
+                        <i class="fas fa-download me-1"></i> Download Results
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
